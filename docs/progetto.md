@@ -29,9 +29,13 @@
 
 ## Legale (in sospeso: Antonio sente un avvocato)
 
-Antonio non ha partita IVA. Privacy incompleta rispetto al GDPR art. 13
-(titolare, basi giuridiche, trasferimenti USA, conservazione, reclamo al
-Garante). Il nome di Antonio non va sul sito finché non decide. Oggi si
+Antonio non ha partita IVA. Privacy rispetto al GDPR art. 13: il 30
+novembre 2026 aggiunte basi giuridiche, trasferimenti USA (Anthropic con le
+clausole standard; Resend, Netlify, Cloudflare con il Data Privacy Framework
+e le clausole standard, dalle loro pagine lette quel giorno), reclamo al
+Garante, tutti i diritti, dati necessari, analisi automatica. Mancano
+ancora il titolare (il nome di Antonio) e quanto si tengono i dati (strada
+A o B). Il nome di Antonio non va sul sito finché non decide. Oggi si
 conservano senza scadenza report, email e l'indice My Reports; proposte:
 cancellazione dopo 30 giorni e niente My Reports ("strada A") o report solo
 a schermo ("strada B"). Da valutare: AI Act art. 50(2), D.Lgs. 70/2003 art.

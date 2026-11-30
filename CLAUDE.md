@@ -123,8 +123,8 @@ gergo da marketing ("market intelligence", "leverage").
 ## Legale (in sospeso: Antonio sente un avvocato)
 
 Il nome di Antonio non va sul sito finché non decide. Antonio non ha
-partita IVA. Privacy incompleta rispetto al GDPR art. 13; dettagli e
-proposte (strada A o B) in `docs/progetto.md`.
+partita IVA. Nella privacy mancano ancora titolare e durata di
+conservazione (strada A o B); dettagli in `docs/progetto.md`.
 
 ## Cosa manca, in ordine
 

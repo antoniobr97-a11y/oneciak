@@ -36,6 +36,11 @@ errore sfugge ai programmi, si aggiunge la prova che l'avrebbe trovato.
 - **`shots.js A B`**: foto prima e dopo di ogni vista, da guardare con gli
   occhi (anche fondo del modulo, anteprima, PDF e mail; la mail "prima" è
   `email.js` di `origin/main`).
+- **`sources.py`**, a mano il lunedì (rete, lento): ogni citazione della
+  roadmap parola per parola sulla sua fonte (PDF con `pdftotext`); nel
+  report di esempio nessuna scadenza passata data come aperta e ogni data
+  scritta sulla sua fonte. Le pagine che scrivono il testo con JavaScript
+  vanno aperte in un browser prima di dire che il fatto è sbagliato.
 - **`engine.js <preview>`**, solo a mano e solo quando cambia il motore,
   sulla preview #81 aggiornata (`docs/motore.md`): compila il modulo come
   un visitatore, chiede un'anteprima vera (~0,025 $) e controlla voti,
