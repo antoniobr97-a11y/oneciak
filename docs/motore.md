@@ -38,6 +38,13 @@ e come provarlo sulla preview #81.
   (`THIRD_PARTY`) viene tolto, con le righe di "Before you can apply" che lo
   nominano (`dropStepsForGoneFunds`). Una lista non sarà mai completa: una
   lista di siti ufficiali ammessi sarebbe più sicura.
+- **Edizioni passate** (`checkEdition`, `latestYear`): per festival,
+  laboratori e fondi, anche il festival dell'anteprima, conta l'anno più
+  recente scritto sulla pagina della fonte; se è più vecchio dell'anno
+  scorso la voce va via (l'anteprima citava il regolamento di Venezia 2019
+  come controllato nel 2026). Pagine senza anni e PDF restano. I film di
+  confronto no: un film vecchio ha giustamente una pagina vecchia. Provato
+  l'8 dicembre 2026 su 21 pagine vere: via solo Venezia 2019.
 - **Link**: dopo `linkCheck`, `dropDeadSources` toglie intera ogni voce con
   la fonte morta. Una `rule_quote` che comincia a metà elenco (`FRAGMENT`)
   non regge "Who can apply".

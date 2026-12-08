@@ -427,7 +427,7 @@ async function groundReport(report, searchUrlsByField, today, fetcher, project) 
       checks.push(checkFigures(out, LISTS[field], pages).then(() => {
         stats.figuresCleared += before - figs.filter(f => out[f] != null).length;
       }));
-      if (QUOTED.includes(field)) { quoted.set(out, out.rule_quote); checks.push(checkQuote(out, pages)); }
+      if (QUOTED.includes(field)) { quoted.set(out, out.rule_quote); checks.push(checkQuote(out, pages)); checks.push(checkEdition(out, pages, today)); }
       else delete out.rule_quote;
       if (field === 'sales_agents' || field === 'distribution_platforms') checks.push(checkListed(out, pages));
       if (project && (field === 'market_comps' || field === 'cautionary_comps')) checks.push(checkComp(out, pages, project));
@@ -456,6 +456,14 @@ async function groundReport(report, searchUrlsByField, today, fetcher, project) 
   }
 
   await Promise.all(checks);
+
+  QUOTED.forEach(field => {
+    if (!Array.isArray(report[field])) return;
+    const before = report[field].length;
+    report[field] = report[field].filter(item => !item.pastEdition);
+    stats.pastEdition = (stats.pastEdition || 0) + before - report[field].length;
+    stats.kept -= before - report[field].length;
+  });
 
   ['sales_agents', 'distribution_platforms'].forEach(field => {
     if (!Array.isArray(report[field])) return;
@@ -552,9 +560,26 @@ function dropDeadSources(report) {
   return dropped;
 }
 
+// A festival, lab or fund call whose page only speaks of past years is an old
+// edition: its rules and dates may have changed, and a reader opening the link
+// sees the wrong year (the preview quoted Venice's 2019 regulations as checked
+// in 2026, 26 Nov 2026). The newest year written on the page decides: older
+// than last year, the entry goes. PDFs are not read as text here: they stay.
+function latestYear(html, now) {
+  const years = (plainText(html).match(/\b(?:199\d|20\d\d)\b/g) || []).map(Number).filter(y => y <= now + 3);
+  return years.length ? Math.max.apply(null, years) : null;
+}
+async function checkEdition(item, pages, today) {
+  const html = item && item.source ? await pages(item.source) : null;
+  if (!html || html.slice(0, 5) === '%PDF-') return;
+  const now = Number(String(today).slice(0, 4));
+  const latest = latestYear(html, now);
+  if (latest && latest < now - 1) item.pastEdition = latest;
+}
+
 // For the preview's single comparable film and festival: kept only with a
 // searched source, and only the sentences whose numbers are on that page.
-async function groundOne(obj, set, prose, today, fetcher) {
+async function groundOne(obj, set, prose, today, fetcher, opts) {
   if (!obj || typeof obj !== 'object' || !isSourced(obj.source_url, set)) return null;
   stripMarkup(obj);
   const out = Object.assign({}, obj, { source: obj.source_url, url: obj.source_url, checked: today });
@@ -562,7 +587,8 @@ async function groundOne(obj, set, prose, today, fetcher) {
   const pages = fetcher || fetchPage;
   await checkFigures(out, { figures: [], prose }, pages);
   await checkQuote(out, pages);
+  if (opts && opts.edition) { await checkEdition(out, pages, today); if (out.pastEdition) return null; }
   return out;
 }
 
-module.exports = { groundReport, groundOne, sourcedSet, dropDeadSources };
+module.exports = { groundReport, groundOne, sourcedSet, dropDeadSources, latestYear };
