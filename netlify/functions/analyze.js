@@ -59,7 +59,7 @@ exports.handler = async (event) => {
     const today = new Date().toISOString().slice(0, 10);
     [merged.one_comp, merged.one_festival] = await Promise.all([
       groundOne(merged.one_comp, set, ['result', 'lesson'], today),
-      groundOne(merged.one_festival, set, ['why'], today)
+      groundOne(merged.one_festival, set, ['why'], today, null, { edition: true })
     ]);
     // A festival that shuts out this project (country, format, running time,
     // the director's features) is not shown (eligibility.js).
